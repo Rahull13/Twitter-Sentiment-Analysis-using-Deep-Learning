@@ -1,0 +1,309 @@
+Why RNN is Needed
+
+    RNN (Recurrent Neural Network)
+
+    Learning Path:
+        ANN -> CNN -> RNN -> LSTM -> GRU -> Bidirectional LSTM -> Encoder - Decoder -> Attention Mechanism -> Transformers
+
+
+    ANN -> Used for Tabular Data
+    CNN -> Image Related Data
+    RNN -> Text Data (Any kind of sequential data)
+
+
+    〰️ Problems with ANN in Sequential Network
+            Input                                Output
+        Hi my name is Rahul                         1
+        I love to travel                            1
+        India won the Match                         1
+
+
+        1. Text input -> varying size data
+        2. Zero Padding -> Unncessary computation
+        3. Prediction Problems
+        4. Totally Disgarding the Sequence Information
+
+    ANN does not have Memory so, it does not care about the sequence of data as which word comes before or which word comes after what word.
+
+
+    〰️ Example where RNN are Used
+        1. Image captioning: In this first using CNN find the image meaning or type or description and then using RNN set Image captioning or image description.
+                So Image captioning is a combination of CNN and RNN.
+        2. Text generation: Text Summarization. Example Question - Answers
+        3. Sentiment Analysis
+        4. Speech Recognition
+        5. Language Translation
+        6. Time Series Prediction: Any task where past influence present
+
+
+Recurrent Neural Network:
+    3 things we can learn
+        1. What is a Recurrent Neural Network?
+        2. Architecture of NN?
+        3. Forword Propogation in RNN.
+        4. Types of RNN
+        5. Backpropogation with respect to RNN
+        6. Problems with respect to RNN (That's why we need to sift to LSTM).
+
+
+    1. What is a Recurrent Neural Network?
+        An RNN is an Neural Network that passes Information from one step to Next step.
+
+        Output Depends upon:
+            1. Current Input 
+            2. Previous hidden state (called it as a Memory)
+
+        -> Same Network reused at every time-stamp
+        -> So, ANN process input Independently
+
+        RNN processes the info input sequentially & remembers the past.
+
+        -> As RNN processes the Data sequentially so Data is always provided in RNN as time stamp, Input features.
+
+
+    Sentiment Analysis:
+            Review                      Sentiment
+        Movie was good                      1
+        Movie was bad                       0
+        Movie was not good                  0
+
+    With respect to Keras we are using Simple RNN -> It means Input Shape -> In a form of (Batch size, time stamp, Input features).
+
+    How RNN works?
+        RNN differs from AAN with respect to 2 Big differences.
+            1. With respect to RNN: Data is provided as input on the basis of time stamp & Not on the basis of providing full input
+            2. In ANN: Data is provided in the Forward Direction, but in RNN: Output is provided as the feedback Back to the Neural Network.
+
+    Forward Propogation in RNN
+        1. Architecture of RNN
+        2. Feedback Back to the node of hidden layer.
+
+Forward Propogation in RNN
+    So, overall in RNN output from t-1 is provided as input to t-2 in order to maintain a sequence.
+
+    Here, with respect to Hidden layer, Input is provided as input at a time stamp t + output from time-stamp t-1.
+
+    Here, RNN is refered as recurrent as every time, Hidden layer is used as the same hidden layer & along with that weights are also the same.
+
+    Sequential Information is being processed properly.
+
+
+Types of RNN:
+    Backpropogation in RNN:
+
+
+    Different Types of RNN:
+        whether if we are providing a Single value as the input to the Model or Sequential info to Model or if I am getting a single value or sequential info as the output from this model.
+
+        Types of RNN:
+            1. Many To One
+            2. One To Many
+            3. Many To Many
+            4. One To One (Mostly not concidering because we pass One input and get one output then why we use RNN)
+
+        1. Many To One: As the name state, Input -> Multiple Data points or Sequential Data -> 
+                                                                -> Sentences, Characters, Time-Series, Audio Data, Sales Data
+                                           Output -> Non Sequential or Single Output -> Getting single number or Scalar value.
+                                Eg: Sentiment Analysis: 
+                                                    1. Movie review: Review has Multiple input or Sequential Sentences 
+                                                        and Output is Positive review or Negetive review in one number 0 or 1.
+                                                    2. Rating Prediction
+
+        2. One To Many: We will have a Single value or a Non-sequential Data that we will feed as input inside the Model & Sequential data we get as the output from the Model.
+                        Input -> Non-sequential Data and in Output -> Sequential Data we get.
+
+                        Eg: Image captioning -> Input is Image which is single image. and In Output -> Description of the Image
+                                                and this image consist of cat or Dog sitting on Chair like this.
+
+        3. Many To Many: Many Values we will provide as input to the model and many values we get as the output from the model.
+                    eg: Input -> Sequential Data pass and in Output -> Got sequential Data.
+            2 type there: This types are based on length of the Output sequence or Input sequence.
+                1. Synchronous Many To Many: No. of values in the sequence in the input is going to be the same as the no. of values in the output sequence.
+                        Length of the input sequence = length of the output sequence.
+                        eg: 1. Part of speech tagging.
+                            2. NER (Named Entity Recognition): What are the entities present in the current statement.
+                                                                Entities: Name, Place
+                2. Ascynchronous Many To Many: Length of the Input sequence != Length of the output sequence.
+                        eg: 1. ChatGPT
+
+                        Question Answering System
+                        Text Summarization
+
+            Why output generation is starting after the complition of input sequence?
+                First of all, for Machine Translation, we go with reading the whole input sentence & then we start with output generation.
+
+        4. One to One: Technically, it is not the type of RNN, jsut because No sequence is there eigther in input or in output.
+                        eg: Image classification
+
+
+Backpropogation in RNN:
+    Backpropogation in ANN used to happen Layer by Layer, or on the basis of batch size, we used to calculate the Loss value,
+            & we used to make changes in the y-prediction by changing the Weight values.
+    
+    Backpropogation in RNN: It used to happen on the basis of time & thats why is refered as BPTT (Backpropogation Through Time)
+
+    In reducing the loss, we go with coming up with the New weight values such that, y-prediction can change.
+
+    In order to bring changes in the loss value, we go with changing our final weights that is Wo, as that can only bring change in the y cap (y-prediction)
+        & that leads to the loss changes.
+
+    So, overall, to change the loss, we need to change the Past-weight -> Wo & that depends upon other before weight value as well & overall to change-loss, we need to change past-weight values at the previous time stemp.
+
+    So, overall to Backpropogation & reduction in loss we go with t=1 & provide X1 & then for X1 -> we go with radom initilization, & for [Wi, Wh & Wo] then we come up with y cap (y-predicted)
+        & we calculate loss (y-y cap) to reduce the loss.
+
+    In reducing the Loss, we go with coming up with the New weight values such that, y-prediction can change so it will reduce the loss.
+
+    So, overall, to change the loss, we need to change the past weight & that depends upon other before weight values as well & overall to change loss, 
+        we need to change past weight value at the previous time step.
+
+    So overall, to Backpropogation & reduction in loss we go with t=1 & provide X1 & then for X1 -> we go with random initilization,
+        & for [Wi, Wh & Wo] then we come up with predicated y or y cap & then we calculate loss (y - y cap) -> to reduce loss.
+
+    We change y cap & to change y cap we change weights.
+
+Problem with RNN:
+    RNNs can be used whenever we have Sequential Data, such as text data, time series data, speech etc.
+
+    -> Industry based application wont being used RNN. So we can use LSTM.
+
+    RNN suffers 2 Major Problems:
+        1. If we are providing te Model with a very long text or very long sequence then the RNN Model forgets context or Initial Information
+            or forgets the Initial sequence.
+            -> RNN is not able to maintain Long term context
+
+        2. Unstable Training
+
+        Here, loss has to be minimized & it depends upon y prediction but it depends upon weight.
+        
+        Long term becomes Negligible, so that's why because of vanishing gradient, we can't see any effect of initial words of sequence in determining final words
+            & only short terms that is only final set of words before our final word can help us in determining the output
+
+    There are some ways to solve this problem:
+        1. Different Activation funcion (Relu / Leaky Relu)
+        2. Better weight initialization
+        3. Skip RNNs
+        4. LSTM
+
+    
+    Problem 2: Unstable Training:
+        Exploding Gradient:
+            Long term becomes infinitely large & hence, no weight updation happens & this is also a problem
+                & to solve this, we can uses:
+                    1. Gradient clipping: Learning rate -> Max and keep it consistant.
+                    2. Controlled learning rate
+                    3. LSTM
+
+
+
+Steps for Project:
+Dataset Ingertion -> Preprocessing & clearning -> Feature Engineering (Convert text based data into numeric format) -> Simple RNN -> Model into .h5 file ->
+    Steamlit Web App -> Deployment.
+
+
+How Deep learning generates embedding for the Data?
+    Embedding-Layer & Simple RNN.
+
+    Embedding Layer uses word embedding (Word2Vec / Raw text data convert to Numeric)
+
+
+
+Embedding Layer in RNN:
+    Why do we even need an embedding layer?
+        Neural Network cannot understand words, they only understand numbers.
+
+    
+    Text -> Numbers
+        1. Direct (Word to Number) Mapping:
+            I Love AI -> Mapping -> I = 1, Love = 2, AI = 3 ==> This is Integer encoding which is provides Numbers that has no meaning.
+
+        One-Hot Encoding:
+            Vocabulary: I, Love, AI
+
+            Tensorflow Tokenizer: It is provide Integer encoding for every unique word of Vocabulary gets Integer encoding.
+
+            I -> [1,0,0]
+            Love -> [0,1,0]
+            AI -> [0,0,1]
+
+            Problem: 
+                1. Too Sparse: So here every words is having 1000000 Dimenstion vector & that is huge & that's why we need to avoid one hot encoding.
+                2. No relationship between words
+                3. Vocabulary Grows, Vector size explode.
+        
+        Word2Vec: It is word Embedding Technique.
+            We can go with even Word2Vec for word embedding as generating Dense vector which can be represented in the Dimenstional space, it captures Semantic Meaning.
+                Like, using CBOW or Skipgram.
+
+            An Embedding layer converts words into Dense into meaningful vectors that capture their relationships.
+
+            In more Human terms, Embedding turns words into ideas instead of ids.
+
+    Why Embedding is critical for RNN?
+        Without embedding RNN sees Meaningless numbers then learning is weak & contexts is lost.
+
+        with embedding: RNN understands similarity.
+
+        Words with Semantic similarity this words closer to the Dimenstion space.
+
+        With embedding context builds across time and learning becomes efficient.
+
+        Embedding is the bridge between Language & RNN Memory.
+
+    Embedding + RNN works together.
+        At time.stamp t -> RNN recieving embedding vector & it combines it with previous Hidden state as well & then it updates the Memory.
+
+        Here Embedding defines what the word actually means? & RNN defines how meaning Relovles with time.
+
+        Is Embedding layer is Trained or fixed.?
+            In Simple RNN Embedding layer is Trainable & it starts at Random & then it improves via backpropogation & words becomes meaningful for that tasks.
+
+            Fro eg: task: Sentiment Analysis
+                Good: Random vector
+                bad: Random vector
+
+                    After Training: Good, excellent, Amazing -> closer
+
+                    & bad, poor -> closer
+
+            & RNN memory captures emotional flow.
+
+        Pipeline: Text -> Pass through Tokenizer -> then pass through Embedding layer -> Pass through RNN -> Output.
+        
+        Embedding layer is the first trainable layer in NLP Models.
+
+    Step by step working of embedding layer:
+        step1: Tokenization -> I love AI -> Become = [1,2,3]. These are just indexes & not the meaning.
+        Step2: Embedding Lookup -> Embedding Matrix -> Word1: [0.1,0.3,-0.2], Word2: [0.8,-0.5,0.6]
+        Step3: Sequence of Vectors -> RNN receives Numerical sequences with meaning.
+
+
+pad_sequences: Every input has same length & embedding layer can create fixed shape output.
+
+Embedding layer needs to know: 
+    How many unique words exist?
+    [Tokenizer.word_index] + 1
+
+    Here, Embedding (input_dim=vocab_size,output_dim=128)
+        input_dim = Total number of unique words
+        output_dim = each words becomes 128 Dimenstional Vector.
+
+    Embedding numbers are:
+        1. Trainable
+        2. Learned Automatically
+        3. Represents Meaning + context
+
+    What embedding layer produces?
+        If the input sequence shape is coming out to be (batch size, sequence length): 
+            After using embedding sequence shape change to (batch size, sequence length, embedding Dimenstion)
+
+    At, Simple RNN -> expect A Sequence of Vectors not row Integers.
+
+    Flow: 
+        Word index -> Embedding vector -> RNN Memory Cell
+
+    Embedding tells what the word means & RNN tells how meaning changes with time.
+
+    As, embeddings are Trainable.
+    
+    These embeddings are Task specific & words with similar meaning moves closer.
