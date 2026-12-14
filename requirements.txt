@@ -1,6 +1,5 @@
+streamlit
 tensorflow
 numpy
-scikit-learn
 pandas
-keras
-streamlit
+scikit-learn
